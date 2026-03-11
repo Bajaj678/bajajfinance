@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="Pyk1hXJNutS_zlLpkx7NwU_2nyZ6cMLrnN-va08cyeI" />
+    <title>Bajaj Finance - Personal Loan Application</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0033a0;
+            --secondary: #00b5e2;
+            --accent: #ff6b00;
+            --light: #f0f8ff;
+            --dark: #002d62;
+            --success: #28a745;
+            --whatsapp: #25D366;
+            --call: #4CAF50;
+            --warning: #ff9800;
+            --danger: #dc3545;
+            --pending: #ffc107;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e9f7 100%);
+            color: var(--dark);
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .bajaj-logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 24px;
+            border: 2px solid white;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .tagline {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: var(--light);
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: #bdc3c7;
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .step.active .step-number {
+            background: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 181, 226, 0.3);
+        }
+        
+        .step.completed .step-number {
+            background: var(--success);
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.3);
+        }
+        
+        .step-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .step.active .step-text {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            height: 4px;
+            background: #bdc3c7;
+            width: 100%;
+            z-index: 0;
+        }
+        
+        .progress-completed {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 2px;
+        }
+        
+        .form-section {
+            padding: 30px;
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e4eb;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #f9fbfe;
+        }
+        
+        input:focus, select:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 181, 226, 0.2);
+            background: white;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-whatsapp {
+            background: var(--whatsapp);
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+        
+        .btn-call {
+            background: var(--call);
+            margin-top: 10px;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-info {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .result-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #f0f8ff;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .congratulations {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .congratulations i {
+            margin-right: 10px;
+        }
+        
+        .receipt {
+            background: white;
+            border: 1px solid #e0e4eb;
+            border-radius: 10px;
+            padding: 25px;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .receipt:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .receipt-company {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: var(--primary);
+        }
+        
+        .receipt-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 15px 0;
+            color: var(--dark);
+        }
+        
+        .receipt-details {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+        
+        .receipt-details div {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .receipt-details strong {
+            color: var(--dark);
+            min-width: 150px;
+            display: inline-block;
+        }
+        
+        .receipt-divider {
+            border-top: 1px dashed #e0e4eb;
+            margin: 20px 0;
+        }
+        
+        .highlight {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .status-approved {
+            color: var(--success);
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .status-pending {
+            color: var(--warning);
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .status-verified {
+            color: var(--success);
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .pending-notice {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pending-notice i {
+            margin-right: 10px;
+            color: #ff9800;
+            font-size: 18px;
+        }
+        
+        .company-address {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #e0e4eb;
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--light);
+            font-size: 12px;
+            color: #7f8c8d;
+            border-top: 1px solid #e0e4eb;
+        }
+        
+        .admin-login {
+            margin-top: 15px;
+            font-size: 11px;
+        }
+        
+        .admin-login a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .reference-card {
+            background: #f0f8ff;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .reference-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 2px;
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px dashed var(--secondary);
+        }
+        
+        .whatsapp-preview {
+            background: #f0f8ff;
+            border-left: 4px solid var(--whatsapp);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .whatsapp-preview h4 {
+            color: var(--whatsapp);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .whatsapp-message {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            border: 1px solid #e0e4eb;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        /* Admin Panel Styles */
+        .admin-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e0e4eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .applications-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .application-item {
+            border: 1px solid #e0e4eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f9fbfe;
+        }
+        
+        .application-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .application-id {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .application-status {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-verified {
+            background: #28a745;
+            color: white;
+        }
+        
+        .verification-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-verified {
+            background: #28a745;
+            color: white;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .action-buttons button {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .export-buttons button {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .form-section {
+                padding: 20px 15px;
+            }
+            
+            .progress-steps {
+                padding: 10px 15px;
+            }
+            
+            .step-text {
+                font-size: 10px;
+            }
+            
+            .reference-number {
+                font-size: 18px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .export-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Customer Form -->
+    <div class="container" id="customerForm">
+        <div class="header">
+            <div class="logo">
+                <div class="bajaj-logo">BF</div>
+                <div class="logo-text">BAJAJ FINANCE</div>
+            </div>
+            <div class="tagline">Instant Personal Loans - Quick & Hassle-free</div>
+        </div>
+        
+        <div class="progress-steps">
+            <div class="progress-bar">
+                <div class="progress-completed" id="progressBar"></div>
+            </div>
+            <div class="step completed" id="step1-indicator">
+                <div class="step-number">1</div>
+                <div class="step-text">Eligibility</div>
+            </div>
+            <div class="step" id="step2-indicator">
+                <div class="step-number">2</div>
+                <div class="step-text">Application</div>
+            </div>
+            <div class="step" id="step3-indicator">
+                <div class="step-number">3</div>
+                <div class="step-text">Approval</div>
+            </div>
+            <div class="step" id="step4-indicator">
+                <div class="step-number">4</div>
+                <div class="step-text">Account</div>
+            </div>
+        </div>
+        
+        <!-- Step 1: Check Eligibility -->
+        <div class="form-section active" id="step1">
+            <h2><i class="fas fa-check-circle"></i> Check Your Eligibility</h2>
+            <p>Please provide your details to check eligibility for Personal Loan (₹50,000 to ₹20,00,000)</p>
+            
+            <div class="form-group">
+                <label for="mobile">Mobile Number <span class="tooltip">ℹ️<span class="tooltiptext">10 digit mobile number</span></span></label>
+                <input type="tel" id="mobile" maxlength="10" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="aadhar">Aadhar Number <span class="tooltip">ℹ️<span class="tooltiptext">12 digit Aadhar number</span></span></label>
+                <input type="text" id="aadhar" maxlength="12" placeholder="Enter 12-digit Aadhar number" pattern="[0-9]{12}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="pan">PAN Card Number <span class="tooltip">ℹ️<span class="tooltiptext">10 digit PAN number</span></span></label>
+                <input type="text" id="pan" maxlength="10" placeholder="Enter PAN number" pattern="[A-Za-z0-9]{10}" required>
+            </div>
+            
+            <button class="btn" onclick="checkEligibility()"><i class="fas fa-search"></i> Check Eligibility</button>
+        </div>
+        
+        <!-- Step 2: Loan Application -->
+        <div class="form-section" id="step2">
+            <h2><i class="fas fa-file-alt"></i> Loan Application Form</h2>
+            
+            <div class="result-box">
+                <div class="congratulations">
+                    <i class="fas fa-check-circle"></i> Congratulations!
+                </div>
+                <p>Your credit score is good. You are eligible for Personal Loan.</p>
+                <p>Loan Amount: <strong>₹50,000 up to ₹20,00,000</strong></p>
+            </div>
+            
+            <div class="form-group">
+                <label for="loanAmount">Loan Amount (₹)</label>
+                <input type="number" id="loanAmount" min="50000" max="2000000" placeholder="Enter amount between 50,000 to 20,00,000" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tenure">Loan Tenure</label>
+                <select id="tenure" required>
+                    <option value="">Select tenure</option>
+                    <option value="12">12 months</option>
+                    <option value="24">24 months</option>
+                    <option value="36">36 months</option>
+                    <option value="48">48 months</option>
+                    <option value="60">60 months</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name as per PAN" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" placeholder="Enter your city" required>
+            </div>
+            
+            <button class="btn" onclick="submitApplication()"><i class="fas fa-paper-plane"></i> Submit Application</button>
+        </div>
+        
+        <!-- Step 3: Loan Approval -->
+        <div class="form-section" id="step3">
+            <h2><i class="fas fa-file-contract"></i> Loan Approval</h2>
+            
+            <div class="receipt">
+                <div class="receipt-header">
+                    <div class="receipt-company">BAJAJ FINANCE LIMITED</div>
+                    <div class="receipt-title">LOAN APPROVAL LETTER</div>
+                </div>
+                
+                <div class="receipt-details" id="approvalDetails">
+                    <!-- Filled by JavaScript -->
+                </div>
+                
+                <div class="receipt-divider"></div>
+                
+                <p><strong>Terms & Conditions:</strong></p>
+                <ol style="font-size: 12px; margin-left: 15px; padding-left: 5px;">
+                    <li>This approval is subject to verification of documents</li>
+                    <li>Interest rate as per Bajaj Finance norms (5% p.a.)</li>
+                    <li>Processing fee of ₹2650 applicable (one-time)</li>
+                    <li>Loan disbursement after payment verification</li>
+                    <li>Prepayment allowed after 6 months with no penalty</li>
+                </ol>
+                
+                <div class="company-address">
+                    Bajaj Finance Limited<br>
+                    Bajaj Auto Limited Complex, Mumbai - Pune Road, Akurdi,<br>
+                    Pune - 411 035, Maharashtra, India<br>
+                    CIN: L65910PN1984PLC044829
+                </div>
+            </div>
+            
+            <button class="btn" onclick="acceptTerms()"><i class="fas fa-check-circle"></i> Accept Terms & Proceed</button>
+        </div>
+        
+        <!-- Step 4: Account Details & Final Summary -->
+        <div class="form-section" id="step4">
+            <h2><i class="fas fa-rupee-sign"></i> Account Details & Summary</h2>
+            <p>Please provide your bank details for loan disbursement</p>
+            
+            <div class="form-group">
+                <label for="accountNumber">Bank Account Number</label>
+                <input type="text" id="accountNumber" placeholder="Enter your bank account number" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="ifsc">IFSC Code</label>
+                <input type="text" id="ifsc" placeholder="Enter bank IFSC code" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="bankName">Bank Name</label>
+                <input type="text" id="bankName" placeholder="Enter your bank name" required>
+            </div>
+            
+            <button class="btn" onclick="processFinalAccount()"><i class="fas fa-check-circle"></i> Submit & View Summary</button>
+        </div>
+        
+        <!-- Step 5: Final Summary Page -->
+        <div class="form-section" id="summaryPage">
+            <h2><i class="fas fa-file-invoice"></i> Application Summary & Payment Status</h2>
+            
+            <div class="reference-card" id="referenceCard">
+                <h3>Loan Reference Number</h3>
+                <div class="reference-number" id="referenceNumber">BAJAJ-2024-XXXXXX</div>
+            </div>
+            
+            <div class="receipt">
+                <div class="receipt-header">
+                    <div class="receipt-company">BAJAJ FINANCE LIMITED</div>
+                    <div class="receipt-title">LOAN APPLICATION SUMMARY</div>
+                </div>
+                
+                <div class="receipt-details" id="summaryDetails">
+                    <!-- Filled by JavaScript -->
+                </div>
+                
+                <div class="receipt-divider"></div>
+                
+                <div class="pending-notice" id="pendingPaymentNotice">
+                    <i class="fas fa-clock"></i>
+                    <strong>Processing Fee Payment is Pending</strong> - Kindly pay ₹2,650 to complete your application
+                </div>
+                
+                <div class="receipt-divider"></div>
+                
+                <p><strong>Payment Instructions:</strong></p>
+                <ol style="font-size: 12px; margin-left: 15px; padding-left: 5px;">
+                    <li>Processing fee amount: ₹2,650 (non-refundable)</li>
+                    <li>Pay via UPI, Net Banking, or Debit Card</li>
+                    <li>After payment, send screenshot to this WhatsApp number</li>
+                    <li>Loan will be disbursed within 24 hours after payment verification</li>
+                </ol>
+                
+                <div class="company-address">
+                    Bajaj Finance Limited<br>
+                    Bajaj Auto Limited Complex, Mumbai - Pune Road, Akurdi,<br>
+                    Pune - 411 035, Maharashtra, India<br>
+                    CIN: L65910PN1984PLC044829
+                </div>
+            </div>
+            
+            <div class="whatsapp-preview" id="whatsappPreview">
+                <h4><i class="fab fa-whatsapp"></i> WhatsApp Message Preview</h4>
+                <div class="whatsapp-message" id="whatsappMessage">
+                    <!-- WhatsApp message will be shown here -->
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-whatsapp" onclick="shareOnWhatsApp()" style="flex: 1;">
+                    <i class="fab fa-whatsapp"></i> Share on WhatsApp
+                </button>
+                <button class="btn btn-call" onclick="window.open('tel:7739076488')" style="flex: 1;">
+                    <i class="fas fa-phone-alt"></i> Call Support
+                </button>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <p style="font-size: 12px; color: #666;">Your details have been saved. Please complete the payment to proceed.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Bajaj Finance Limited. All Rights Reserved.</p>
+            <div class="admin-login">
+                <a href="javascript:void(0)" onclick="showAdminLogin()">Admin Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 10px; max-width: 400px; width: 90%;">
+            <h2 style="color: var(--primary); margin-top: 0;"><i class="fas fa-lock"></i> Admin Login</h2>
+            <div class="form-group">
+                <label for="adminUsername">Username</label>
+                <input type="text" id="adminUsername" placeholder="Enter admin username">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password">
+            </div>
+            <button class="btn" onclick="adminLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <button class="btn btn-warning" onclick="closeAdminLogin()" style="margin-top: 10px;"><i class="fas fa-times"></i> Cancel</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" style="display: none;">
+        <div class="container">
+            <div class="header">
+                <div class="logo">
+                    <div class="bajaj-logo">BF</div>
+                    <div class="logo-text">BAJAJ FINANCE - ADMIN PANEL</div>
+                </div>
+                <button class="btn btn-danger" onclick="logoutAdmin()" style="width: auto; position: absolute; right: 20px; top: 20px;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <h2 style="margin: 0;"><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                    <div style="font-size: 14px; color: #666;">
+                        <i class="fas fa-user"></i> Logged in as: Nk7739
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Applications</div>
+                        <div class="stat-value" id="totalApplications">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pending Verification</div>
+                        <div class="stat-value" id="pendingVerification">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Verified Payments</div>
+                        <div class="stat-value" id="verifiedPayments">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-value">₹<span id="totalRevenue">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="export-buttons">
+                    <button class="btn btn-success" onclick="exportToExcel()">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                    <button class="btn btn-info" onclick="exportToCSV()">
+                        <i class="fas fa-file-csv"></i> Export to CSV
+                    </button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="searchApplications" placeholder="Search by name, mobile, reference, or application ID..." onkeyup="searchApplications()">
+                </div>
+                
+                <div class="applications-list" id="applicationsList">
+                    <!-- Applications will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Current step tracking
+        let currentStep = 1;
+        const totalSteps = 4;
+        const interestRate = 5;
+        const processingFee = 2650;
+        
+        // Admin credentials
+        const ADMIN_USERNAME = "Nk7739";
+        const ADMIN_PASSWORD = "Bk7739@#";
+        
+        // Store loan data
+        let loanData = {};
+        
+        // Update progress bar
+        function updateProgress() {
+            const progressPercentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById("progressBar").style.width = `${progressPercentage}%`;
+            
+            for (let i = 1; i <= 4; i++) {
+                const stepIndicator = document.getElementById(`step${i}-indicator`);
+                if (i < currentStep) {
+                    stepIndicator.className = "step completed";
+                } else if (i === currentStep) {
+                    stepIndicator.className = "step active";
+                } else {
+                    stepIndicator.className = "step";
+                }
+            }
+        }
+        
+        // Navigate to a specific step
+        function goToStep(step) {
+            for (let i = 1; i <= 4; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                if (stepElement) stepElement.classList.remove("active");
+            }
+            
+            const summaryPage = document.getElementById("summaryPage");
+            if (summaryPage) summaryPage.classList.remove("active");
+            
+            if (step === 5) {
+                document.getElementById("summaryPage").classList.add("active");
+                currentStep = 5;
+            } else {
+                document.getElementById(`step${step}`).classList.add("active");
+                currentStep = step;
+            }
+            
+            updateProgress();
+        }
+        
+        // Check eligibility
+        function checkEligibility() {
+            const mobile = document.getElementById("mobile").value;
+            const aadhar = document.getElementById("aadhar").value;
+            const pan = document.getElementById("pan").value;
+            
+            if (!mobile || !/^\d{10}$/.test(mobile)) {
+                alert("Please enter a valid 10-digit mobile number");
+                return;
+            }
+            
+            if (!aadhar || !/^\d{12}$/.test(aadhar)) {
+                alert("Please enter a valid 12-digit Aadhar number");
+                return;
+            }
+            
+            if (!pan || !/^[A-Za-z0-9]{10}$/.test(pan)) {
+                alert("Please enter a valid PAN number");
+                return;
+            }
+            
+            loanData.mobile = mobile;
+            loanData.aadhar = aadhar;
+            loanData.pan = pan;
+            
+            setTimeout(() => {
+                goToStep(2);
+            }, 500);
+        }
+        
+        // Submit application
+        function submitApplication() {
+            const loanAmount = document.getElementById("loanAmount").value;
+            const tenure = document.getElementById("tenure").value;
+            const name = document.getElementById("name").value;
+            const city = document.getElementById("city").value;
+            
+            if (!loanAmount || loanAmount < 50000 || loanAmount > 2000000) {
+                alert("Please enter a loan amount between ₹50,000 and ₹20,00,000");
+                return;
+            }
+            
+            if (!tenure) {
+                alert("Please select loan tenure");
+                return;
+            }
+            
+            if (!name) {
+                alert("Please enter your full name");
+                return;
+            }
+            
+            if (!city) {
+                alert("Please enter your city");
+                return;
+            }
+            
+            const principal = parseFloat(loanAmount);
+            const months = parseInt(tenure);
+            const monthlyInterest = interestRate / 12 / 100;
+            const emi = principal * monthlyInterest * Math.pow(1 + monthlyInterest, months) / 
+                       (Math.pow(1 + monthlyInterest, months) - 1);
+            
+            loanData.loanAmount = loanAmount;
+            loanData.tenure = tenure;
+            loanData.name = name;
+            loanData.city = city;
+            loanData.emi = emi.toFixed(2);
+            loanData.totalPayable = (emi * months).toFixed(2);
+            loanData.interestPayable = ((emi * months) - principal).toFixed(2);
+            loanData.processingFee = processingFee;
+            loanData.netLoanAmount = principal.toFixed(2);
+            
+            const timestamp = Date.now().toString();
+            loanData.applicationId = `BAJAJ${timestamp.slice(-8)}`;
+            loanData.applicationDate = new Date().toLocaleDateString('en-IN');
+            loanData.applicationTime = new Date().toLocaleTimeString('en-IN');
+            
+            generateApprovalDetails();
+            goToStep(3);
+        }
+        
+        // Generate approval details
+        function generateApprovalDetails() {
+            const data = loanData;
+            const today = new Date();
+            const approvalDate = today.toLocaleDateString('en-IN');
+            const disbursalDate = new Date(today.getTime() + 24 * 60 * 60 * 1000).toLocaleDateString('en-IN');
+            
+            const approvalDetails = document.getElementById("approvalDetails");
+            approvalDetails.innerHTML = `
+                <div><strong>Application ID:</strong> <span class="highlight">${data.applicationId}</span></div>
+                <div><strong>Applicant Name:</strong> ${data.name}</div>
+                <div><strong>Mobile Number:</strong> ${data.mobile}</div>
+                <div><strong>PAN:</strong> ${data.pan}</div>
+                <div><strong>Loan Amount Approved:</strong> <span class="highlight">₹${parseInt(data.loanAmount).toLocaleString('en-IN')}</span></div>
+                <div><strong>Loan Tenure:</strong> ${data.tenure} months</div>
+                <div><strong>Interest Rate:</strong> ${interestRate}% p.a.</div>
+                <div><strong>EMI Amount:</strong> ₹${parseFloat(data.emi).toLocaleString('en-IN')}</div>
+                <div><strong>Total Interest Payable:</strong> ₹${parseFloat(data.interestPayable).toLocaleString('en-IN')}</div>
+                <div><strong>Total Payable Amount:</strong> ₹${parseFloat(data.totalPayable).toLocaleString('en-IN')}</div>
+                <div><strong>Processing Fee:</strong> ₹${processingFee.toLocaleString('en-IN')} (one-time)</div>
+                <div><strong>Net Loan Amount:</strong> ₹${parseFloat(data.netLoanAmount).toLocaleString('en-IN')}</div>
+                <div><strong>Approval Date:</strong> ${approvalDate}</div>
+                <div><strong>Disbursal Date:</strong> ${disbursalDate} (subject to payment verification)</div>
+                <div><strong>Status:</strong> <span class="status-approved">APPROVED ✅</span></div>
+            `;
+        }
+        
+        // Accept terms and proceed
+        function acceptTerms() {
+            goToStep(4);
+        }
+        
+        // Process final account submission
+        function processFinalAccount() {
+            const accountNumber = document.getElementById("accountNumber").value;
+            const ifsc = document.getElementById("ifsc").value;
+            const bankName = document.getElementById("bankName").value;
+            
+            if (!accountNumber) {
+                alert("Please enter bank account number");
+                return;
+            }
+            
+            if (!ifsc) {
+                alert("Please enter IFSC code");
+                return;
+            }
+            
+            if (!bankName) {
+                alert("Please enter bank name");
+                return;
+            }
+            
+            loanData.accountNumber = accountNumber;
+            loanData.ifsc = ifsc;
+            loanData.bankName = bankName;
+            
+            const timestamp = Date.now();
+            const refNum = `BF${timestamp.toString().slice(-8)}${Math.floor(Math.random() * 100)}`;
+            loanData.referenceNumber = refNum;
+            loanData.transactionId = `TXN${timestamp.toString().slice(-10)}`;
+            loanData.paymentStatus = 'pending';
+            loanData.timestamp = timestamp;
+            
+            generateSummary();
+            saveApplicationToStorage(loanData);
+            goToStep(5);
+        }
+        
+        // Generate summary page
+        function generateSummary() {
+            const data = loanData;
+            
+            document.getElementById("referenceNumber").textContent = data.referenceNumber;
+            
+            const summaryDetails = document.getElementById("summaryDetails");
+            summaryDetails.innerHTML = `
+                <div><strong>Loan Reference No:</strong> <span class="highlight">${data.referenceNumber}</span></div>
+                <div><strong>Transaction ID:</strong> <span class="highlight">${data.transactionId}</span></div>
+                <div><strong>Application ID:</strong> ${data.applicationId}</div>
+                <div><strong>Applicant Name:</strong> ${data.name}</div>
+                <div><strong>Mobile Number:</strong> ${data.mobile}</div>
+                <div><strong>PAN Number:</strong> ${data.pan}</div>
+                <div><strong>Aadhar Number:</strong> ${data.aadhar}</div>
+                <div><strong>Loan Amount:</strong> ₹${parseInt(data.loanAmount).toLocaleString('en-IN')}</div>
+                <div><strong>Loan Tenure:</strong> ${data.tenure} months</div>
+                <div><strong>Processing Fee:</strong> ₹${processingFee.toLocaleString('en-IN')}</div>
+                <div><strong>Net Loan Amount:</strong> ₹${parseFloat(data.netLoanAmount).toLocaleString('en-IN')}</div>
+                <div><strong>EMI Amount:</strong> ₹${parseFloat(data.emi).toLocaleString('en-IN')}</div>
+                <div><strong>Bank Account:</strong> ${data.accountNumber} (${data.bankName})</div>
+                <div><strong>IFSC Code:</strong> ${data.ifsc}</div>
+                <div><strong>City:</strong> ${data.city}</div>
+                <div><strong>Application Date:</strong> ${data.applicationDate}</div>
+                <div><strong>Application Time:</strong> ${data.applicationTime}</div>
+                <div><strong>Payment Status:</strong> <span class="status-pending">PENDING ⏳</span></div>
+            `;
+            
+            const whatsappMessage = `*🏦 BAJAJ FINANCE LIMITED - LOAN APPLICATION* 🏦\n\n` +
+                `*📋 LOAN APPLICATION SUMMARY* 📋\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+                `*🔑 Loan Reference Number:* \`${data.referenceNumber}\`\n` +
+                `*🆔 Transaction ID:* \`${data.transactionId}\`\n` +
+                `*📄 Application ID:* \`${data.applicationId}\`\n\n` +
+                `*👤 APPLICANT DETAILS* 👤\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `*📛 Name:* ${data.name}\n` +
+                `*📱 Mobile:* ${data.mobile}\n` +
+                `*🆔 PAN:* ${data.pan}\n` +
+                `*🆔 Aadhar:* ${data.aadhar}\n` +
+                `*🏙️ City:* ${data.city}\n\n` +
+                `*💰 LOAN DETAILS* 💰\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `*💵 Loan Amount:* ₹${parseInt(data.loanAmount).toLocaleString('en-IN')}\n` +
+                `*⏱️ Tenure:* ${data.tenure} months\n` +
+                `*📊 EMI:* ₹${parseFloat(data.emi).toLocaleString('en-IN')}\n` +
+                `*💸 Processing Fee:* ₹${processingFee.toLocaleString('en-IN')}\n` +
+                `*💎 Net Loan Amount:* ₹${parseFloat(data.netLoanAmount).toLocaleString('en-IN')}\n\n` +
+                `*🏦 BANK DETAILS* 🏦\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `*🏛️ Bank:* ${data.bankName}\n` +
+                `*🔢 Account:* ${data.accountNumber}\n` +
+                `*🔤 IFSC:* ${data.ifsc}\n\n` +
+                `*⚠️ PROCESSING FEE PAYMENT IS PENDING* ⚠️\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `*💳 Kindly pay ₹${processingFee.toLocaleString('en-IN')} to complete your application*\n\n` +
+                `*📌 PAYMENT OPTIONS* 📌\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `1️⃣ *UPI:* bajaj@okhdfcbank\n` +
+                `2️⃣ *Net Banking*\n` +
+                `3️⃣ *Debit Card*\n\n` +
+                `*📸 After payment, send payment screenshot to this WhatsApp number*\n\n` +
+                `*📅 Application Date:* ${data.applicationDate}\n` +
+                `*⏰ Application Time:* ${data.applicationTime}\n\n` +
+                `*✅ Thank you for choosing Bajaj Finance!* ✅\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `*📞 Support:* 7739076488\n` +
+                `*📧 Email:* support@bajajfinance.com`;
+            
+            document.getElementById("whatsappMessage").textContent = whatsappMessage;
+            localStorage.setItem('lastWhatsAppMessage', whatsappMessage);
+        }
+        
+        // Share on WhatsApp
+        function shareOnWhatsApp() {
+            const message = localStorage.getItem('lastWhatsAppMessage') || document.getElementById("whatsappMessage").textContent;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/917739076488?text=${encodedMessage}`, '_blank');
+        }
+        
+        // Save application to localStorage
+        function saveApplicationToStorage(data) {
+            let applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+            applications.push(data);
+            localStorage.setItem('bajajApplications', JSON.stringify(applications));
+            
+            let pendingVerifications = JSON.parse(localStorage.getItem('bajajPendingVerifications')) || [];
+            pendingVerifications.push(data);
+            localStorage.setItem('bajajPendingVerifications', JSON.stringify(pendingVerifications));
+        }
+        
+        // Admin functions
+        function showAdminLogin() {
+            document.getElementById("adminLoginModal").style.display = "flex";
+        }
+        
+        function closeAdminLogin() {
+            document.getElementById("adminLoginModal").style.display = "none";
+        }
+        
+        function adminLogin() {
+            const username = document.getElementById("adminUsername").value;
+            const password = document.getElementById("adminPassword").value;
+            
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                closeAdminLogin();
+                document.getElementById("customerForm").style.display = "none";
+                document.getElementById("adminPanel").style.display = "block";
+                loadAdminData();
+            } else {
+                alert("Invalid username or password!");
+            }
+        }
+        
+        function logoutAdmin() {
+            document.getElementById("adminPanel").style.display = "none";
+            document.getElementById("customerForm").style.display = "block";
+            location.reload();
+        }
+        
+        // Load admin data
+        function loadAdminData() {
+            updateStatistics();
+            loadApplications();
+        }
+        
+        // Update statistics
+        function updateStatistics() {
+            const applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+            const pendingVerifications = JSON.parse(localStorage.getItem('bajajPendingVerifications')) || [];
+            const verifiedPayments = applications.filter(app => app.paymentStatus === 'verified').length;
+            const totalRevenue = verifiedPayments * processingFee;
+            
+            document.getElementById("totalApplications").textContent = applications.length;
+            document.getElementById("pendingVerification").textContent = pendingVerifications.length;
+            document.getElementById("verifiedPayments").textContent = verifiedPayments;
+            document.getElementById("totalRevenue").textContent = totalRevenue.toLocaleString('en-IN');
+        }
+        
+        // Load applications
+        function loadApplications() {
+            const applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+            const applicationsList = document.getElementById("applicationsList");
+            
+            applicationsList.innerHTML = '';
+            
+            if (applications.length === 0) {
+                applicationsList.innerHTML = '<p style="text-align: center; color: #666;">No applications yet.</p>';
+            } else {
+                applications.sort((a, b) => b.timestamp - a.timestamp);
+                
+                applications.forEach((app, index) => {
+                    const appItem = document.createElement("div");
+                    appItem.className = "application-item";
+                    
+                    const statusBadge = app.paymentStatus === 'pending' ? 
+                        '<span class="verification-badge badge-pending">⏳ Pending</span>' : 
+                        '<span class="verification-badge badge-verified">✅ Verified</span>';
+                    
+                    appItem.innerHTML = `
+                        <div class="application-item-header">
+                            <div class="application-id">${app.referenceNumber || app.applicationId} ${statusBadge}</div>
+                        </div>
+                        <div><strong>Name:</strong> ${app.name}</div>
+                        <div><strong>Mobile:</strong> ${app.mobile}</div>
+                        <div><strong>Loan Amount:</strong> ₹${parseInt(app.loanAmount).toLocaleString('en-IN')}</div>
+                        <div><strong>Reference:</strong> ${app.referenceNumber || 'N/A'}</div>
+                        <div><strong>Transaction:</strong> ${app.transactionId || 'N/A'}</div>
+                        <div><strong>Bank:</strong> ${app.bankName || 'N/A'} (${app.accountNumber || 'N/A'})</div>
+                        <div><strong>Date:</strong> ${app.applicationDate} ${app.applicationTime}</div>
+                        <div><strong>PAN:</strong> ${app.pan}</div>
+                        <div><strong>Aadhar:</strong> ${app.aadhar}</div>
+                        <div><strong>City:</strong> ${app.city}</div>
+                        <div class="action-buttons">
+                            ${app.paymentStatus === 'pending' ? `
+                                <button class="btn btn-success" onclick="verifyPayment(${index})">
+                                    <i class="fas fa-check-circle"></i> Verify Payment
+                                </button>
+                            ` : ''}
+                            <button class="btn btn-info" onclick="viewApplicationDetails(${index})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-warning" onclick="deleteApplication(${index})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    `;
+                    applicationsList.appendChild(appItem);
+                });
+            }
+        }
+        
+        // Search applications
+        function searchApplications() {
+            const searchTerm = document.getElementById("searchApplications").value.toLowerCase();
+            const applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+            const applicationsList = document.getElementById("applicationsList");
+            
+            applicationsList.innerHTML = '';
+            
+            const filteredApplications = applications.filter(app => 
+                app.name?.toLowerCase().includes(searchTerm) ||
+                app.mobile?.includes(searchTerm) ||
+                app.referenceNumber?.toLowerCase().includes(searchTerm) ||
+                app.applicationId?.toLowerCase().includes(searchTerm) ||
+                app.pan?.toLowerCase().includes(searchTerm) ||
+                app.transactionId?.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredApplications.length === 0) {
+                applicationsList.innerHTML = '<p style="text-align: center; color: #666;">No applications found.</p>';
+            } else {
+                filteredApplications.forEach((app, index) => {
+                    const originalIndex = applications.findIndex(a => a.applicationId === app.applicationId);
+                    const appItem = document.createElement("div");
+                    appItem.className = "application-item";
+                    
+                    const statusBadge = app.paymentStatus === 'pending' ? 
+                        '<span class="verification-badge badge-pending">⏳ Pending</span>' : 
+                        '<span class="verification-badge badge-verified">✅ Verified</span>';
+                    
+                    appItem.innerHTML = `
+                        <div class="application-item-header">
+                            <div class="application-id">${app.referenceNumber || app.applicationId} ${statusBadge}</div>
+                        </div>
+                        <div><strong>Name:</strong> ${app.name}</div>
+                        <div><strong>Mobile:</strong> ${app.mobile}</div>
+                        <div><strong>Loan Amount:</strong> ₹${parseInt(app.loanAmount).toLocaleString('en-IN')}</div>
+                        <div><strong>Reference:</strong> ${app.referenceNumber || 'N/A'}</div>
+                        <div><strong>Transaction:</strong> ${app.transactionId || 'N/A'}</div>
+                        <div><strong>Bank:</strong> ${app.bankName || 'N/A'} (${app.accountNumber || 'N/A'})</div>
+                        <div><strong>Date:</strong> ${app.applicationDate}</div>
+                        <div class="action-buttons">
+                            ${app.paymentStatus === 'pending' ? `
+                                <button class="btn btn-success" onclick="verifyPayment(${originalIndex})">
+                                    <i class="fas fa-check-circle"></i> Verify Payment
+                                </button>
+                            ` : ''}
+                            <button class="btn btn-info" onclick="viewApplicationDetails(${originalIndex})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-warning" onclick="deleteApplication(${originalIndex})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    `;
+                    applicationsList.appendChild(appItem);
+                });
+            }
+        }
+        
+        // Verify payment
+        function verifyPayment(index) {
+            if (confirm("Have you verified the payment? This will mark the application as verified.")) {
+                const applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+                const app = applications[index];
+                
+                app.paymentStatus = 'verified';
+                app.verificationStatus = 'verified';
+                app.verifiedDate = new Date().toISOString();
+                
+                localStorage.setItem('bajajApplications', JSON.stringify(applications));
+                
+                // Remove from pending verifications
+                let pendingVerifications = JSON.parse(localStorage.getItem('bajajPendingVerifications')) || [];
+                pendingVerifications = pendingVerifications.filter(p => p.applicationId !== app.applicationId);
+                localStorage.setItem('bajajPendingVerifications', JSON.stringify(pendingVerifications));
+                
+                updateStatistics();
+                loadApplications();
+                alert(`Payment for ${app.name} has been verified successfully!`);
+            }
+        }
+        
+        // View application details
+        function viewApplicationDetails(index) {
+            const applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+            const app = applications[index];
+            
+            const details = `
+══════════════════════════════
+    BAJAJ FINANCE LIMITED
+    APPLICATION DETAILS
+══════════════════════════════
+
+🔑 REFERENCE INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━
+Reference Number: ${app.referenceNumber || 'N/A'}
+Transaction ID: ${app.transactionId || 'N/A'}
+Application ID: ${app.applicationId}
+
+👤 PERSONAL DETAILS
+━━━━━━━━━━━━━━━━━━━━━━
+Name: ${app.name}
+Mobile: ${app.mobile}
+PAN: ${app.pan}
+Aadhar: ${app.aadhar}
+City: ${app.city}
+
+💰 LOAN DETAILS
+━━━━━━━━━━━━━━━━━━━━━━
+Loan Amount: ₹${parseInt(app.loanAmount).toLocaleString('en-IN')}
+Tenure: ${app.tenure} months
+EMI: ₹${parseFloat(app.emi).toLocaleString('en-IN')}
+Processing Fee: ₹${processingFee.toLocaleString('en-IN')}
+Net Loan Amount: ₹${parseFloat(app.netLoanAmount).toLocaleString('en-IN')}
+Total Payable: ₹${parseFloat(app.totalPayable).toLocaleString('en-IN')}
+
+🏦 BANK DETAILS
+━━━━━━━━━━━━━━━━━━━━━━
+Bank: ${app.bankName}
+Account: ${app.accountNumber}
+IFSC: ${app.ifsc}
+
+📅 APPLICATION DETAILS
+━━━━━━━━━━━━━━━━━━━━━━
+Date: ${app.applicationDate}
+Time: ${app.applicationTime}
+Status: ${app.paymentStatus === 'pending' ? '⏳ PENDING' : '✅ VERIFIED'}
+
+══════════════════════════════
+            `;
+            
+            alert(details);
+        }
+        
+        // Delete application
+        function deleteApplication(index) {
+            if (confirm("Are you sure you want to delete this application?")) {
+                let applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+                const app = applications[index];
+                
+                applications.splice(index, 1);
+                localStorage.setItem('bajajApplications', JSON.stringify(applications));
+                
+                // Remove from pending verifications
+                let pendingVerifications = JSON.parse(localStorage.getItem('bajajPendingVerifications')) || [];
+                pendingVerifications = pendingVerifications.filter(p => p.applicationId !== app.applicationId);
+                localStorage.setItem('bajajPendingVerifications', JSON.stringify(pendingVerifications));
+                
+                updateStatistics();
+                loadApplications();
+                alert("Application deleted successfully!");
+            }
+        }
+        
+        // Export to Excel
+        function exportToExcel() {
+            const applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+            
+            if (applications.length === 0) {
+                alert("No data to export!");
+                return;
+            }
+            
+            let csvContent = "Reference Number,Transaction ID,Application ID,Name,Mobile,PAN,Aadhar,City,Loan Amount,Tenure,EMI,Processing Fee,Net Loan Amount,Bank Name,Account Number,IFSC,Application Date,Application Time,Payment Status\n";
+            
+            applications.forEach(app => {
+                csvContent += `"${app.referenceNumber || ''}","${app.transactionId || ''}","${app.applicationId}","${app.name}","${app.mobile}","${app.pan}","${app.aadhar}","${app.city}","${app.loanAmount}","${app.tenure}","${app.emi}","${processingFee}","${app.netLoanAmount}","${app.bankName || ''}","${app.accountNumber || ''}","${app.ifsc || ''}","${app.applicationDate}","${app.applicationTime}","${app.paymentStatus}"\n`;
+            });
+            
+            const encodedUri = encodeURI('data:text/csv;charset=utf-8,' + csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "bajaj_applications.xls");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Export to CSV
+        function exportToCSV() {
+            const applications = JSON.parse(localStorage.getItem('bajajApplications')) || [];
+            
+            if (applications.length === 0) {
+                alert("No data to export!");
+                return;
+            }
+            
+            let csvContent = "Reference Number,Transaction ID,Application ID,Name,Mobile,PAN,Aadhar,City,Loan Amount,Tenure,EMI,Processing Fee,Net Loan Amount,Bank Name,Account Number,IFSC,Application Date,Application Time,Payment Status\n";
+            
+            applications.forEach(app => {
+                csvContent += `"${app.referenceNumber || ''}","${app.transactionId || ''}","${app.applicationId}","${app.name}","${app.mobile}","${app.pan}","${app.aadhar}","${app.city}","${app.loanAmount}","${app.tenure}","${app.emi}","${processingFee}","${app.netLoanAmount}","${app.bankName || ''}","${app.accountNumber || ''}","${app.ifsc || ''}","${app.applicationDate}","${app.applicationTime}","${app.paymentStatus}"\n`;
+            });
+            
+            const encodedUri = encodeURI('data:text/csv;charset=utf-8,' + csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "bajaj_applications.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Initialize progress bar
+        updateProgress();
+    </script>
+</body>
+</html>
